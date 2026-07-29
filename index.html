@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Suvadip Banerjee — Computer Science graduate specializing in Python, SQL, and data engineering.">
+<title>Suvadip Banerjee — Data Engineering Portfolio</title>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --bg-alt: #10141c;
+    --bg-raised: #151a24;
+    --ink: #eae6da;
+    --ink-dim: #8992a3;
+    --accent: #f2a93b;
+    --accent-ink: #1a1204;
+    --good: #57c2a0;
+    --line: #232a38;
+    --line-strong: #323b4d;
+    --shadow: 0 20px 50px -25px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #eef0f2;
+      --bg-alt: #ffffff;
+      --bg-raised: #f7f8f9;
+      --ink: #161a22;
+      --ink-dim: #545d6b;
+      --accent: #a8660a;
+      --accent-ink: #fff8ec;
+      --good: #1c7d5f;
+      --line: #d7dbe0;
+      --line-strong: #b9c0c9;
+      --shadow: 0 20px 40px -28px rgba(20,25,35,0.25);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0d12; --bg-alt: #10141c; --bg-raised: #151a24;
+    --ink: #eae6da; --ink-dim: #8992a3;
+    --accent: #f2a93b; --accent-ink: #1a1204; --good: #57c2a0;
+    --line: #232a38; --line-strong: #323b4d;
+    --shadow: 0 20px 50px -25px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #eef0f2; --bg-alt: #ffffff; --bg-raised: #f7f8f9;
+    --ink: #161a22; --ink-dim: #545d6b;
+    --accent: #a8660a; --accent-ink: #fff8ec; --good: #1c7d5f;
+    --line: #d7dbe0; --line-strong: #b9c0c9;
+    --shadow: 0 20px 40px -28px rgba(20,25,35,0.25);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", "JetBrains Mono", Consolas, "Roboto Mono", monospace;
+  }
+
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .brand .dot { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-dim);
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .nav-links a:hover { color: var(--ink); border-color: var(--accent); }
+  .theme-toggle {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-dim);
+    border-radius: 3px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--accent); }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 76px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .flip-title {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 62px);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+    text-wrap: balance;
+    line-height: 1.04;
+  }
+  .flip-title .ch {
+    display: inline-block;
+    animation: flap 0.6s ease both;
+  }
+  @keyframes flap {
+    0%   { transform: rotateX(90deg); opacity: 0; }
+    60%  { transform: rotateX(-12deg); opacity: 1; }
+    100% { transform: rotateX(0deg); opacity: 1; }
+  }
+  .role {
+    font-size: 19px;
+    color: var(--ink-dim);
+    max-width: 62ch;
+    margin: 0 0 28px;
+  }
+  .role strong { color: var(--ink); font-weight: 600; }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .status-chip {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: 7px 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .status-chip .led {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--good);
+    box-shadow: 0 0 6px var(--good);
+  }
+
+  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+  .btn {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ticker */
+  .ticker {
+    border-top: 1px dashed var(--line-strong);
+    border-bottom: 1px dashed var(--line-strong);
+    overflow: hidden;
+    padding: 12px 0;
+  }
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 40px;
+    animation: scroll-left 26s linear infinite;
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker-track span { white-space: nowrap; }
+  .ticker-track .sep { color: var(--accent); }
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    padding: 28px 24px;
+    border-left: 1px solid var(--line);
+    text-align: left;
+  }
+  .stat:first-child { border-left: none; }
+  .stat-num {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: none; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section.block:last-of-type { border-bottom: none; }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 34px;
+    flex-wrap: wrap;
+  }
+  .block-title {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .block-title::before { content: "//"; color: var(--accent); }
+  .block-note { font-size: 14px; color: var(--ink-dim); font-style: italic; }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 780px) { .skill-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .skill-grid { grid-template-columns: 1fr; } }
+  .skill-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .skill-card h3 {
+    margin: 0 0 12px;
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    font-size: 13.5px;
+    padding: 5px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    color: var(--ink);
+  }
+
+  /* ---------- PROJECTS: boarding pass cards ---------- */
+  .pass-list { display: flex; flex-direction: column; gap: 26px; }
+  .pass {
+    display: grid;
+    grid-template-columns: 1fr 200px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+  }
+  @media (max-width: 680px) { .pass { grid-template-columns: 1fr; } }
+  .pass-main { padding: 26px 28px; }
+  .pass-code {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  .pass-main h3 { margin: 0 0 10px; font-size: 21px; }
+  .pass-main p { margin: 0 0 12px; color: var(--ink-dim); }
+  .pass-main ul { margin: 0; padding-left: 18px; }
+  .pass-main li { margin-bottom: 4px; }
+  .pass-stub {
+    background: var(--bg-raised);
+    padding: 24px 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pass-stub::before {
+    content: "";
+    position: absolute;
+    left: -8px; top: -8px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .pass-stub::after {
+    content: "";
+    position: absolute;
+    left: -8px; bottom: -8px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .pass-divider {
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    border-left: 2px dashed var(--line-strong);
+  }
+  @media (max-width: 680px) {
+    .pass-stub::before, .pass-stub::after, .pass-divider { display: none; }
+    .pass-stub { border-top: 2px dashed var(--line-strong); }
+  }
+  .pass-stub-label {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 10px;
+  }
+  .pass-stub .pill-row { gap: 6px; }
+  .pass-stub .pill { font-size: 12px; padding: 4px 8px; }
+
+  /* ---------- EXPERIENCE TIMELINE ---------- */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 5px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: var(--line-strong);
+  }
+  .tl-item { position: relative; margin-bottom: 30px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -26px; top: 5px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg-alt);
+  }
+  .tl-when {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 4px;
+  }
+  .tl-item h3 { margin: 0 0 8px; font-size: 19px; }
+  .tl-item ul { margin: 0; padding-left: 18px; color: var(--ink-dim); }
+  .tl-item li { margin-bottom: 4px; }
+
+  /* ---------- EDUCATION (itinerary rows) ---------- */
+  .itinerary { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .itin-row {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .itin-row:last-child { border-bottom: none; }
+  .itin-row:nth-child(odd) { background: var(--bg-alt); }
+  .itin-year {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .itin-main .deg { font-weight: 600; }
+  .itin-main .inst { color: var(--ink-dim); font-size: 14.5px; }
+  .itin-grade {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    color: var(--ink-dim);
+    text-align: right;
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .itin-row { grid-template-columns: 1fr; gap: 4px; }
+    .itin-grade { text-align: left; }
+  }
+
+  /* ---------- CREDENTIALS / LEADERSHIP two-col ---------- */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; gap: 32px; } }
+  .sub-head {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin: 0 0 16px;
+  }
+  .cred-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .cred-list li { padding-left: 18px; position: relative; }
+  .cred-list li::before {
+    content: "✓";
+    position: absolute; left: 0; top: 1px;
+    color: var(--good);
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 13px;
+  }
+  .cred-list .cred-title { font-weight: 600; display: block; }
+  .cred-list .cred-desc { color: var(--ink-dim); font-size: 14.5px; }
+
+  .role-list { display: flex; flex-direction: column; gap: 18px; }
+  .role-item .when {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .role-item h4 { margin: 4px 0 4px; font-size: 16.5px; }
+  .role-item p { margin: 0; color: var(--ink-dim); font-size: 14.5px; }
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-strip {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+  }
+  .lang-item {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+  }
+  .lang-item b { color: var(--ink); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-links a {
+    text-decoration: none;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+    width: fit-content;
+  }
+  .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+  .badge-row { display: flex; gap: 10px; }
+  .badge {
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink-dim);
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    padding: 7px 12px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .badge:hover { color: var(--accent); border-color: var(--accent); }
+  footer {
+    padding: 28px 0 50px;
+    font-family: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span>SB</span><span class="dot">/</span><span class="mono" style="font-weight:400; color: var(--ink-dim);">DEPARTURES</span></div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" type="button">Mode: Auto</button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">Boarding Pass · Data Engineering</div>
+  <h1 class="flip-title" id="flip-title">SUVADIP BANERJEE</h1>
+  <p class="role">Computer Science graduate with a strong foundation in <strong>Python, SQL and cloud technologies</strong>, focused on data engineering — building data workflows and exploring automation, committed to clean, reliable code.</p>
+
+  <div class="status-row">
+    <span class="status-chip"><span class="led"></span>Status: Open to Opportunities</span>
+    <span class="status-chip">Base: Kolkata, IN</span>
+    <span class="status-chip">Track: Data Engineering</span>
+    <span class="status-chip">CGPA: 9.2</span>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#projects">View Projects</a>
+    <a class="btn btn-ghost" href="#contact">Contact</a>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track">
+      <span>PYTHON <span class="sep">·</span> SQL <span class="sep">·</span> AWS <span class="sep">·</span> MYSQL <span class="sep">·</span> FASTAPI <span class="sep">·</span> STREAMLIT <span class="sep">·</span> PANDAS <span class="sep">·</span> SCIKIT-LEARN <span class="sep">·</span> HTML/CSS <span class="sep">·</span> GITHUB</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats wrap" style="padding-left:0; padding-right:0;">
+  <div class="stat"><div class="stat-num">9.2</div><div class="stat-label">CGPA / B.Tech CSE</div></div>
+  <div class="stat"><div class="stat-num">3M+</div><div class="stat-label">Flight Records Modeled</div></div>
+  <div class="stat"><div class="stat-num">Rank 3</div><div class="stat-label">Departmental, CSE (IoTCSBT)</div></div>
+  <div class="stat"><div class="stat-num">300+</div><div class="stat-label">Attendees Coordinated</div></div>
+</div>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Skills on Board</div>
+      <div class="block-note">what's checked in for the journey</div>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Languages</h3>
+        <div class="pill-row">
+          <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">HTML</span><span class="pill">CSS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Web Dev Tools</h3>
+        <div class="pill-row">
+          <span class="pill">GitHub</span><span class="pill">VS Code</span><span class="pill">Streamlit</span><span class="pill">FastAPI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Databases / Cloud</h3>
+        <div class="pill-row">
+          <span class="pill">AWS</span><span class="pill">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Core Subjects</h3>
+        <div class="pill-row">
+          <span class="pill">Data Structures & Algorithms</span><span class="pill">Operating Systems</span><span class="pill">DBMS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Soft Skills</h3>
+        <div class="pill-row">
+          <span class="pill">Problem Solving</span><span class="pill">Self-learning</span><span class="pill">Team Management</span><span class="pill">Adaptability</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Certifications</h3>
+        <div class="pill-row">
+          <span class="pill">OCI AI Foundations</span><span class="pill">Databricks Fundamentals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Project Manifest</div>
+      <div class="block-note">three personal builds, boarded</div>
+    </div>
+    <div class="pass-list">
+
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-code">PRJ · 01 — MACHINE LEARNING</div>
+          <h3>Flight Delay Prediction</h3>
+          <p>A machine learning pipeline to predict flight departure delays from historical airline data.</p>
+          <ul>
+            <li>Worked on 3 million+ flight records to classify departure delays with high accuracy.</li>
+            <li>Improved model performance through feature engineering, preprocessing, and ensemble learning.</li>
+          </ul>
+        </div>
+        <div class="pass-divider"></div>
+        <div class="pass-stub">
+          <div>
+            <div class="pass-stub-label">Stack</div>
+            <div class="pill-row">
+              <span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">Scikit-learn</span><span class="pill">Matplotlib</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-code">PRJ · 02 — GENERATIVE AI</div>
+          <h3>Resume to Portfolio Generator</h3>
+          <p>A tool that converts uploaded resumes into hosted personal portfolio websites.</p>
+          <ul>
+            <li>Users upload a resume that is parsed into structured content (name, skills, education, etc.).</li>
+            <li>Generates a responsive site using the GPT-4o-mini LLM and auto-deploys it via Netlify Pages.</li>
+          </ul>
+        </div>
+        <div class="pass-divider"></div>
+        <div class="pass-stub">
+          <div>
+            <div class="pass-stub-label">Stack</div>
+            <div class="pill-row">
+              <span class="pill">Streamlit</span><span class="pill">FastAPI</span><span class="pill">OpenAI API</span><span class="pill">Netlify API</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pass">
+        <div class="pass-main">
+          <div class="pass-code">PRJ · 03 — APPLIED LOGIC</div>
+          <h3>Time Capsule Decoder</h3>
+          <p>Unlock messages in the future with time-based access control.</p>
+          <ul>
+            <li>Users decode personal messages that unlock at a specific future date and time.</li>
+            <li>Conditional logic unlocks capsules via datetime comparison or access codes.</li>
+          </ul>
+        </div>
+        <div class="pass-divider"></div>
+        <div class="pass-stub">
+          <div>
+            <div class="pass-stub-label">Stack</div>
+            <div class="pill-row">
+              <span class="pill">Streamlit</span><span class="pill">Caesar Cipher</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Work History</div>
+      <div class="block-note">one stopover, so far</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-when">Remote · June 2025 – July 2025</div>
+        <h3>AI Intern — Edunet Foundation</h3>
+        <ul>
+          <li>Built machine learning classification models for salary prediction.</li>
+          <li>Created a pipeline for data engineering, exploratory data analysis, and model comparison.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="education">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Education Itinerary</div>
+      <div class="block-note">route to CSE</div>
+    </div>
+    <div class="itinerary">
+      <div class="itin-row">
+        <div class="itin-year">2022</div>
+        <div class="itin-main">
+          <span class="deg">B.Tech, Computer Science & Engineering (IoTCSBT)</span>
+          <div class="inst">Institute of Engineering and Management, Kolkata</div>
+        </div>
+        <div class="itin-grade">CGPA 9.2</div>
+      </div>
+      <div class="itin-row">
+        <div class="itin-year">2020</div>
+        <div class="itin-main">
+          <span class="deg">Higher Secondary Education (12th)</span>
+          <div class="inst">Midnapore Collegiate High School, Midnapore</div>
+        </div>
+        <div class="itin-grade">85.6%</div>
+      </div>
+      <div class="itin-row">
+        <div class="itin-year">2018</div>
+        <div class="itin-main">
+          <span class="deg">Secondary Education (10th)</span>
+          <div class="inst">Midnapore Collegiate High School, Midnapore</div>
+        </div>
+        <div class="itin-grade">92%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="credentials">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Credentials & Ground Crew</div>
+      <div class="block-note">certifications, awards, and duties</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <p class="sub-head">Certifications & Achievements</p>
+        <ul class="cred-list">
+          <li><span class="cred-title">OCI AI Foundations Associate</span><span class="cred-desc">Core AI/ML concepts implemented on Oracle Cloud Infrastructure.</span></li>
+          <li><span class="cred-title">Databricks Accredited — Databricks Fundamentals</span><span class="cred-desc">Databricks platform, Spark, and collaborative workflows.</span></li>
+          <li><span class="cred-title">Rank 3, Departmental — CSE (IoTCSBT), 3rd Year, IEM</span></li>
+          <li><span class="cred-title">Silver Medal, Academic Excellence — Madhyamik (Secondary Examination)</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="sub-head">Positions of Responsibility</p>
+        <div class="role-list">
+          <div class="role-item">
+            <div class="when">February 2025</div>
+            <h4>On-Desk Marathon Co-ordinator — Kolkata Marathon Event, IEM-UEM</h4>
+            <p>Helped attract close to 300 attendees to the event.</p>
+          </div>
+          <div class="role-item">
+            <div class="when">January 2023</div>
+            <h4>IEMPACT Volunteer — Annual Cultural Fest, IEM</h4>
+            <p>Managed the Robot Car (Robowares) competition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lang-strip">
+      <span class="lang-item"><b>English</b> — Read / Write / Speak</span>
+      <span class="lang-item"><b>Bengali</b> — Read / Write / Speak</span>
+      <span class="lang-item"><b>Hindi</b> — Read / Speak</span>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="wrap">
+    <div class="block-head">
+      <div class="block-title">Final Destination</div>
+      <div class="block-note">gate closes on reply</div>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-links">
+        <a href="mailto:suvadipbanerjee02@gmail.com">suvadipbanerjee02@gmail.com</a>
+        <a class="mono" href="tel:+917047302257" style="font-variant-numeric: tabular-nums;">+91 70473 02257</a>
+      </div>
+      <div class="badge-row">
+        <a class="badge" href="https://github.com/suvadipbanerjee" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="badge" href="https://www.linkedin.com/in/suvadip-banerjee-b12816285/" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  © 2026 Suvadip Banerjee
+</footer>
+
+<script>
+  (function () {
+    var titleEl = document.getElementById('flip-title');
+    if (titleEl) {
+      var text = titleEl.textContent;
+      titleEl.textContent = '';
+      text.split('').forEach(function (ch, i) {
+        var span = document.createElement('span');
+        span.className = 'ch';
+        span.style.animationDelay = (i * 0.035) + 's';
+        span.textContent = ch === ' ' ? ' ' : ch;
+        titleEl.appendChild(span);
+      });
+    }
+
+    var track = document.getElementById('ticker-track');
+    if (track) {
+      track.innerHTML = track.innerHTML + track.innerHTML;
+    }
+
+    var toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      var root = document.documentElement;
+      var current = 'auto';
+      toggle.addEventListener('click', function () {
+        if (current === 'auto') {
+          current = 'dark';
+          root.setAttribute('data-theme', 'dark');
+          toggle.textContent = 'Mode: Dark';
+        } else if (current === 'dark') {
+          current = 'light';
+          root.setAttribute('data-theme', 'light');
+          toggle.textContent = 'Mode: Light';
+        } else {
+          current = 'auto';
+          root.removeAttribute('data-theme');
+          toggle.textContent = 'Mode: Auto';
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
